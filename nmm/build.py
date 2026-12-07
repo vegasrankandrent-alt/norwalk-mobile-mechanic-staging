@@ -116,7 +116,7 @@ def footer(r):
     <div><p class="footer-h">Company</p><ul><li><a href="{r}about/">About Us</a></li><li><a href="{r}contact/">Contact Us</a></li><li><a href="{r}services/">All Services</a></li><li><a href="{r}service-areas/">All Service Areas</a></li></ul></div>
   </div>
 {footer_map()}
-  <div class="wrap footer-bottom"><p>&copy; {date.today().year} {BRAND}. All rights reserved. Photos courtesy of <a href="https://www.pexels.com" rel="nofollow noopener" target="_blank">Pexels</a>.</p></div>
+  <div class="wrap footer-bottom"><p>&copy; {date.today().year} {BRAND} &middot; Mobile Mechanic in {CITY}, {STATE}. All rights reserved.</p></div>
 </footer>
 <a class="mobile-call" href="tel:{PHONE_TEL}" aria-label="Call {PHONE}">&#9742; Call Now: {PHONE}</a>
 <script src="{r}assets/js/main.js" defer></script>"""
