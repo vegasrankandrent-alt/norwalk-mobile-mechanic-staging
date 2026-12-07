@@ -26,6 +26,49 @@ jobs:
       - name: Build site
         run: |
           python3 nmm/build.py --prod
+          # Backup copy on GitHub serves the bare domain and forwards visitors to www (main site is on Cloudflare Pages)
+          echo "norwalkmobilemechanic.com" > nmm/docs/CNAME
+          python3 - <<'PY'
+          import pathlib
+          tag = "<script>if(location.hostname==='norwalkmobilemechanic.com')location.replace('https://www.norwalkmobilemechanic.com'+location.pathname+location.search+location.hash)</script>"
+          for p in pathlib.Path('nmm/docs').rglob('*.html'):
+              s = p.read_text(encoding='utf-8')
+              if tag not in s:
+                  p.write_text(s.replace('<head>', '<head>' + tag, 1), encoding='utf-8')
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: nmm/docs
+      - id: deployment
+        uses: actions/deploy-pages@v4
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Build site
+        run: |
+          python3 nmm/build.py --prod
           echo "www.norwalkmobilemechanic.com" > nmm/docs/CNAME
       - uses: actions/upload-pages-artifact@v3
         with:
