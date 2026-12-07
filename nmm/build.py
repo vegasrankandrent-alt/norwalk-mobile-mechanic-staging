@@ -11,7 +11,7 @@ from datetime import date
 from content import *
 
 STAGING_URL = "https://vegasrankandrent-alt.github.io/norwalk-mobile-mechanic-staging"
-PROD_URL = "https://norwalkmobilemechanic.com"
+PROD_URL = "https://www.norwalkmobilemechanic.com"
 
 PROD = "--prod" in sys.argv
 STAGING = not PROD
