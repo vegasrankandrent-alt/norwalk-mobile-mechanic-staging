@@ -5,7 +5,8 @@ PHONE = "(562) 568-5425"
 PHONE_TEL = "+15625685425"
 EMAIL = "admin@norwalkmobilemechanic.com"
 STREET = "11825 Firestone Blvd"
-# Quote forms are sent by FormSubmit (formsubmit.co) to this address.
+# Quote forms are sent by Web3Forms (web3forms.com). FORM_KEY is the Web3Forms access key for this address.
+FORM_KEY = "a70c8fdf-9ed1-4ad7-a73b-4da01b8fcb2a"
 # After the first test submission, FormSubmit emails an activation link plus a random alias -
 # paste that alias here (e.g. "a1b2c3d4e5...") to hide the real email from page source.
 FORM_EMAIL = "admin@norwalkmobilemechanic.com"
