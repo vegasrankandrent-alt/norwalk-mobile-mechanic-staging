@@ -213,7 +213,7 @@ def quote_form(r, service=None, city=None, compact=False, title="Get a Free Quot
         return out
     svc = opts([s["name"] for s in SERVICES] + ["Other / not sure"], service, "Choose a service")
     cty = opts(["Norwalk"] + [c["name"] for c in CITIES] + ["Other"], city, "Choose your city")
-    msg = "" if compact else '<label>What\'s going on? <span class="opt">(optional)</span><textarea name="message" rows="3" placeholder="Noises, warning lights, when it started..."></textarea></label>'
+    msg = f'<label>What needs to be repaired?<textarea name="repair_details" rows="{2 if compact else 3}" required placeholder="e.g. brakes squeaking, car won&#39;t start, check engine light on"></textarea></label><label>Best time to reach you <span class="opt">(optional)</span><input name="best_time" placeholder="e.g. weekday mornings"></label>'
     return f"""<form class="quote-form{' compact' if compact else ''}" action="https://api.web3forms.com/submit" method="POST">
   <p class="form-title">{title}</p>
   <p class="form-sub">Fast response. No obligation.</p>
