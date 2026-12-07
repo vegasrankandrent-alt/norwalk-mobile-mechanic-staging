@@ -24,7 +24,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - name: Build site
-        run: python3 nmm/build.py
+        run: |
+          python3 nmm/build.py --prod
+          echo "www.norwalkmobilemechanic.com" > nmm/docs/CNAME
       - uses: actions/upload-pages-artifact@v3
         with:
           path: nmm/docs
