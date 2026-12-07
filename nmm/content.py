@@ -1,13 +1,14 @@
 """All site copy lives here. Edit text, services and cities in this file, then run build.py."""
 
 BRAND = "Norwalk Mobile Mechanic"
-PHONE = "555-555-555"          # placeholder - swap for the tracking number when the site is rented
-PHONE_TEL = "555555555"
-EMAIL = "info@example.com"      # placeholder
+PHONE = "562-568-5425"          
+PHONE_TEL = "+15625685425"
+EMAIL = "admin@norwalkmobilemechanic.com"
+STREET = "11825 Firestone Blvd"
 # Quote forms are sent by FormSubmit (formsubmit.co) to this address.
 # After the first test submission, FormSubmit emails an activation link plus a random alias -
 # paste that alias here (e.g. "a1b2c3d4e5...") to hide the real email from page source.
-FORM_EMAIL = "gopaderna@gmail.com"
+FORM_EMAIL = "admin@norwalkmobilemechanic.com"
 HOURS = "Mon–Sat 7:00am–7:00pm"
 HOURS_SCHEMA = ["Mo-Sa 07:00-19:00"]
 CITY, STATE, ZIP = "Norwalk", "CA", "90650"
@@ -33,7 +34,7 @@ SERVICES = [
         "short": "Pads, rotors, calipers and brake fluid replaced in your driveway.",
         "kw": "mobile brake repair in Norwalk, CA",
         "title": "Mobile Brake Repair Norwalk CA | Pads & Rotors at Your Home",
-        "meta": "Squealing or grinding brakes? Our mobile mechanics replace brake pads, rotors and calipers at your home or work in Norwalk, CA. Call 555-555-555 for a quote.",
+        "meta": "Squealing or grinding brakes? Our mobile mechanics replace brake pads, rotors and calipers at your home or work in Norwalk, CA. Call 562-568-5425 for a quote.",
         "img": "roadside",
         "intro": [
             "Brakes are the one system you can't afford to put off. Our mobile mechanics bring the parts and tools to your driveway, apartment lot or workplace in Norwalk and replace worn pads, rotors and calipers on the spot, so you never have to drive a car with questionable brakes to a shop.",
@@ -53,7 +54,7 @@ SERVICES = [
         "short": "Battery testing, replacement and terminal repair wherever you're stuck.",
         "kw": "mobile car battery replacement in Norwalk, CA",
         "title": "Car Battery Replacement Norwalk CA | Mobile Battery Service",
-        "meta": "Car won't start? We test and replace car batteries at your home, work or parking lot in Norwalk, CA. Fast mobile battery service. Call 555-555-555.",
+        "meta": "Car won't start? We test and replace car batteries at your home, work or parking lot in Norwalk, CA. Fast mobile battery service. Call 562-568-5425.",
         "img": "roadside2",
         "intro": [
             "A dead battery always seems to happen at the worst time: in the morning before work, or in a parking lot at night. Instead of waiting on a tow, call us. We come to you anywhere in Norwalk, test the battery and charging system, and install a new battery if yours is done.",
@@ -63,7 +64,7 @@ SERVICES = [
         "includes": ["Battery and charging system test", "New battery supplied and installed", "Terminal cleaning and cable repair", "Alternator output check", "Memory saver to protect radio and settings when possible", "Old battery disposal"],
         "faqs": [
             ("How do I know if it's the battery or the alternator?", "We load-test the battery and measure alternator output on site. If the battery tests good but isn't being charged, the alternator is the likely culprit."),
-            ("How fast can you get to me?", "Response time depends on the day's schedule and where you are. Call 555-555-555 and we'll give you an honest arrival window."),
+            ("How fast can you get to me?", "Response time depends on the day's schedule and where you are. Call 562-568-5425 and we'll give you an honest arrival window."),
             ("Do you take the old battery?", "Yes, we take the old battery for proper recycling."),
         ],
     },
@@ -73,7 +74,7 @@ SERVICES = [
         "short": "Professional scan tools and real troubleshooting, not just a code read.",
         "kw": "check engine light diagnostics in Norwalk, CA",
         "title": "Check Engine Light Diagnostics Norwalk CA | Mobile Car Diagnostic",
-        "meta": "Check engine light on? Our mobile mechanics diagnose the real cause at your location in Norwalk, CA, from misfires to sensors to emissions. Call 555-555-555.",
+        "meta": "Check engine light on? Our mobile mechanics diagnose the real cause at your location in Norwalk, CA, from misfires to sensors to emissions. Call 562-568-5425.",
         "img": "engine",
         "intro": [
             "A check engine light can mean anything from a loose gas cap to a misfire that's damaging your catalytic converter. A free code read at a parts store tells you where to start, not what's actually wrong. Our mobile diagnostics go further: we scan the codes, review live data and test the suspect parts so you get a clear answer before you spend money on repairs.",
@@ -93,7 +94,7 @@ SERVICES = [
         "short": "Oil and filter service at your home or office, with a quick multi-point check.",
         "kw": "mobile oil change in Norwalk, CA",
         "title": "Mobile Oil Change Norwalk CA | We Come to Your Home or Office",
-        "meta": "Skip the lube shop line. We do synthetic and conventional oil changes at your home or workplace in Norwalk, CA. Call 555-555-555 to book.",
+        "meta": "Skip the lube shop line. We do synthetic and conventional oil changes at your home or workplace in Norwalk, CA. Call 562-568-5425 to book.",
         "img": "hood",
         "intro": [
             "Waiting at a quick-lube shop eats up your Saturday. With our mobile oil change, we come to your home or office in Norwalk, change the oil and filter, and you never have to leave your day.",
@@ -113,7 +114,7 @@ SERVICES = [
         "short": "No-start and charging problems diagnosed and fixed on site.",
         "kw": "starter and alternator repair in Norwalk, CA",
         "title": "Starter & Alternator Repair Norwalk CA | Mobile Mechanic",
-        "meta": "Car won't crank or the battery keeps dying? We replace starters and alternators at your location in Norwalk, CA. No tow needed. Call 555-555-555.",
+        "meta": "Car won't crank or the battery keeps dying? We replace starters and alternators at your location in Norwalk, CA. No tow needed. Call 562-568-5425.",
         "img": "roadside3",
         "intro": [
             "When your car won't start, the battery gets blamed first, but a failing starter or alternator is often the real cause. We test the full starting and charging system right where your car is parked, then replace the bad part on the spot when it's accessible.",
@@ -133,7 +134,7 @@ SERVICES = [
         "short": "Know what you're buying before you hand over the cash.",
         "kw": "pre-purchase car inspection in Norwalk, CA",
         "title": "Pre-Purchase Car Inspection Norwalk CA | Used Car Inspection",
-        "meta": "Buying a used car? We meet you at the seller's location in Norwalk, CA and inspect the engine, brakes, suspension and more before you buy. Call 555-555-555.",
+        "meta": "Buying a used car? We meet you at the seller's location in Norwalk, CA and inspect the engine, brakes, suspension and more before you buy. Call 562-568-5425.",
         "img": "wrench",
         "intro": [
             "A used car can look perfect and still hide expensive problems. We meet you at the seller's home or the dealership lot anywhere around Norwalk and give the car a thorough inspection before you commit.",
@@ -153,7 +154,7 @@ SERVICES = [
         "short": "AC diagnosis, leak checks and repairs to keep you cool in SoCal heat.",
         "kw": "mobile car AC repair in Norwalk, CA",
         "title": "Car AC Repair Norwalk CA | Mobile Auto Air Conditioning Service",
-        "meta": "AC blowing warm? Our mobile mechanics diagnose and repair car air conditioning at your location in Norwalk, CA. Call 555-555-555 for service.",
+        "meta": "AC blowing warm? Our mobile mechanics diagnose and repair car air conditioning at your location in Norwalk, CA. Call 562-568-5425 for service.",
         "img": "roadside",
         "intro": [
             "Summer traffic on the 5 and 605 is miserable without working air conditioning. We diagnose car AC problems at your location in Norwalk, from low refrigerant and leaks to failed compressors, clutches, blend doors and cooling fans.",
@@ -173,7 +174,7 @@ SERVICES = [
         "short": "Overheating fixes: radiators, hoses, thermostats and water pumps.",
         "kw": "radiator and cooling system repair in Norwalk, CA",
         "title": "Radiator & Overheating Repair Norwalk CA | Mobile Mechanic",
-        "meta": "Car overheating or leaking coolant? We repair radiators, hoses, thermostats and water pumps at your location in Norwalk, CA. Call 555-555-555.",
+        "meta": "Car overheating or leaking coolant? We repair radiators, hoses, thermostats and water pumps at your location in Norwalk, CA. Call 562-568-5425.",
         "img": "roadside2",
         "intro": [
             "An engine that overheats can be damaged in minutes. If your temperature gauge is climbing or you see coolant under the car, park it and call us. Driving it to a shop can turn a cheap hose into a blown head gasket.",
