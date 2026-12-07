@@ -66,6 +66,34 @@ def nav(r):
 </header>"""
 
 
+from urllib.parse import quote_plus
+
+MAP_QUERY = quote_plus(f"{BRAND}, {STREET}, {CITY}, {STATE} {ZIP}")
+MAP_EMBED = f"https://www.google.com/maps?q={MAP_QUERY}&output=embed"
+MAP_LINK = f"https://www.google.com/maps/search/?api=1&query={MAP_QUERY}"
+MAP_DIRECTIONS = f"https://www.google.com/maps/dir/?api=1&destination={MAP_QUERY}"
+
+
+def footer_map():
+    return f"""
+  <div class="wrap footer-map">
+    <div class="footer-map-text">
+      <h2 class="footer-h">Find Our Mobile Mechanic in Norwalk, CA</h2>
+      <address>
+        <strong>{BRAND}</strong><br>
+        {STREET}<br>
+        {CITY}, {STATE} {ZIP}<br>
+        {tel_link("", PHONE)}
+      </address>
+      <p>We bring the repair shop to your home, office or roadside anywhere in {CITY} and nearby Southeast LA County cities.</p>
+      <p class="footer-map-links"><a href="{MAP_DIRECTIONS.replace('&', '&amp;')}" target="_blank" rel="noopener">Get Directions</a> &middot; <a href="{MAP_LINK.replace('&', '&amp;')}" target="_blank" rel="noopener">View on Google Maps</a></p>
+    </div>
+    <div class="footer-map-frame">
+      <iframe src="{MAP_EMBED.replace('&', '&amp;')}" title="Map of {BRAND} at {STREET}, {CITY}, {STATE} {ZIP}" width="600" height="300" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </div>"""
+
+
 def footer(r):
     svc = "".join(f'<li><a href="{r}services/{s["slug"]}/">{s["name"]} in Norwalk</a></li>' for s in SERVICES)
     loc = "".join(f'<li><a href="{r}service-areas/{c["slug"]}/">Mobile Mechanic {c["name"]}</a></li>' for c in CITIES)
@@ -87,6 +115,7 @@ def footer(r):
     <div><p class="footer-h">Service Areas</p><ul><li><a href="{r}">Mobile Mechanic Norwalk</a></li>{loc}</ul></div>
     <div><p class="footer-h">Company</p><ul><li><a href="{r}about/">About Us</a></li><li><a href="{r}contact/">Contact Us</a></li><li><a href="{r}services/">All Services</a></li><li><a href="{r}service-areas/">All Service Areas</a></li></ul></div>
   </div>
+{footer_map()}
   <div class="wrap footer-bottom"><p>&copy; {date.today().year} {BRAND}. All rights reserved. Photos courtesy of <a href="https://www.pexels.com" rel="nofollow noopener" target="_blank">Pexels</a>.</p></div>
 </footer>
 <a class="mobile-call" href="tel:{PHONE_TEL}" aria-label="Call {PHONE}">&#9742; Call Now: {PHONE}</a>
@@ -105,6 +134,7 @@ def business_schema():
         "priceRange": "$$",
         "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": CITY, "addressRegion": STATE, "postalCode": ZIP, "addressCountry": "US"},
         "geo": {"@type": "GeoCoordinates", "latitude": 33.9022, "longitude": -118.0817},
+        "hasMap": MAP_LINK,
         "openingHours": HOURS_SCHEMA,
         "areaServed": [{"@type": "City", "name": f"{CITY}, {STATE}"}] + [{"@type": "City", "name": f'{c["name"]}, {STATE}'} for c in CITIES],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Mobile auto repair services",
