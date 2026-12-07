@@ -68,7 +68,7 @@ def nav(r):
 
 from urllib.parse import quote_plus
 
-MAP_QUERY = quote_plus(f"{BRAND}, {STREET}, {CITY}, {STATE} {ZIP}")
+MAP_QUERY = quote_plus(f"{STREET}, {CITY}, {STATE} {ZIP}")
 MAP_EMBED = f"https://www.google.com/maps?q={MAP_QUERY}&output=embed"
 MAP_LINK = f"https://www.google.com/maps/search/?api=1&query={MAP_QUERY}"
 MAP_DIRECTIONS = f"https://www.google.com/maps/dir/?api=1&destination={MAP_QUERY}"
@@ -116,7 +116,7 @@ def footer(r):
     <div><p class="footer-h">Company</p><ul><li><a href="{r}about/">About Us</a></li><li><a href="{r}contact/">Contact Us</a></li><li><a href="{r}services/">All Services</a></li><li><a href="{r}service-areas/">All Service Areas</a></li></ul></div>
   </div>
 {footer_map()}
-  <div class="wrap footer-bottom"><p>&copy; {date.today().year} {BRAND} &middot; Mobile Mechanic in {CITY}, {STATE}. All rights reserved.</p></div>
+  <div class="wrap footer-bottom"><p>&copy; {date.today().year} {BRAND} &middot; Mobile Mechanic in {CITY}, {STATE}. All rights reserved.</p><p class="footer-legal"><a href="{r}privacy-policy/">Privacy Policy</a> &middot; <a href="{r}terms-and-conditions/">Terms &amp; Conditions</a> &middot; <a href="{r}cookie-policy/">Cookie Policy</a> &middot; <a href="{r}disclaimer/">Disclaimer</a></p></div>
 </footer>
 <a class="mobile-call" href="tel:{PHONE_TEL}" aria-label="Call {PHONE}">&#9742; Call Now: {PHONE}</a>
 <script src="{r}assets/js/main.js" defer></script>"""
@@ -559,6 +559,134 @@ def build_contact():
          body, [business_schema(), breadcrumb_schema(crumbs)], og_img="handoff", priority="0.7")
 
 
+LEGAL_UPDATED = "December 8, 2026"
+
+
+def legal_page(slug, name, title, meta, sections):
+    crumbs = [("Home", ""), (name, f"{slug}/")]
+
+    def body(r):
+        toc = "".join(f'<li><a href="#{sid}">{h}</a></li>' for sid, h, _ in sections)
+        content = "".join(f'<h2 id="{sid}">{h}</h2>\n{html}\n' for sid, h, html in sections)
+        return f"""
+{breadcrumbs_html(r, crumbs)}
+<section class="page-hero"><div class="wrap">
+  <h1>{name}</h1>
+  <p class="lead">{BRAND} &middot; {STREET}, {CITY}, {STATE} {ZIP} &middot; Last updated: {LEGAL_UPDATED}</p>
+</div></section>
+<section class="section"><div class="wrap narrow legal">
+  <nav class="legal-toc" aria-label="On this page"><p><strong>On this page</strong></p><ol>{toc}</ol></nav>
+  {content}
+  <p class="legal-related">Related: <a href="{r}privacy-policy/">Privacy Policy</a> &middot; <a href="{r}terms-and-conditions/">Terms &amp; Conditions</a> &middot; <a href="{r}cookie-policy/">Cookie Policy</a> &middot; <a href="{r}disclaimer/">Disclaimer</a></p>
+</div></section>"""
+
+    schema = {"@context": "https://schema.org", "@type": "WebPage", "name": name, "url": f"{SITE_URL}/{slug}/",
+              "dateModified": "2026-12-08", "publisher": {"@id": f"{SITE_URL}/#business"}}
+    page(f"{slug}/", title, meta, body, [business_schema(), breadcrumb_schema(crumbs), schema], priority="0.3")
+
+
+def contact_block():
+    return f"""<p>{BRAND}<br>{STREET}<br>{CITY}, {STATE} {ZIP}<br>Phone: {tel_link("", PHONE)}<br>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p>"""
+
+
+def build_privacy():
+    s = [
+        ("overview", "Overview", f"<p>This Privacy Policy explains how {BRAND} (\"we,\" \"us\" or \"our\") collects, uses and protects information when you visit {SITE_URL.replace('https://', '')} (the \"Site\"), call us, or request mobile auto repair service in {CITY}, {STATE} and nearby cities. By using the Site, you agree to this policy.</p>"),
+        ("information-we-collect", "Information We Collect", """<p><strong>Information you give us.</strong> When you request a quote or contact us, we may collect your name, phone number, vehicle year, make and model, the service you need, your city, the best time to reach you, a description of the problem, and the service location.</p>
+<p><strong>Information collected automatically.</strong> Like most websites, our hosting and security providers may log basic technical data such as your IP address, browser type, device type, pages visited and the date and time of your visit. We do not use advertising trackers or analytics cookies on this Site.</p>"""),
+        ("how-we-use", "How We Use Your Information", """<ul>
+<li>To respond to your quote request, call you back and schedule service</li>
+<li>To perform repairs and diagnose your vehicle</li>
+<li>To send you estimates, invoices and service updates</li>
+<li>To keep the Site secure and prevent spam or abuse</li>
+<li>To comply with legal obligations</li>
+</ul>
+<p>We do not sell your personal information, and we do not share it for cross-context behavioral advertising.</p>"""),
+        ("sharing", "How We Share Information", """<p>We only share information with service providers who help us run our business, and only as needed:</p>
+<ul>
+<li><strong>Web3Forms</strong> processes and delivers the quote forms on this Site to our email.</li>
+<li><strong>Cloudflare</strong> and <strong>GitHub</strong> host and secure the Site.</li>
+<li><strong>Google</strong> provides the map embedded in our footer and the fonts used on the Site.</li>
+<li>Parts suppliers or payment processors, when needed to complete your repair or payment.</li>
+</ul>
+<p>We may also disclose information if required by law, to protect our rights, or in connection with a sale or transfer of the business.</p>"""),
+        ("retention", "How Long We Keep Information", "<p>We keep quote requests and service records for as long as needed to serve you, honor any warranty on our work, and meet tax and legal requirements. We then delete or anonymize them.</p>"),
+        ("security", "How We Protect Information", "<p>The Site is served over a secure HTTPS connection, and we limit access to your information to people who need it to serve you. No method of transmission or storage is 100% secure, so we cannot guarantee absolute security.</p>"),
+        ("california", "Your California Privacy Rights", f"""<p>If you are a California resident, the California Consumer Privacy Act (CCPA), as amended by the California Privacy Rights Act (CPRA), gives you the right to:</p>
+<ul>
+<li>Know what personal information we collect, use and disclose</li>
+<li>Request a copy of your personal information</li>
+<li>Request that we correct or delete your personal information</li>
+<li>Opt out of the sale or sharing of personal information (we do not sell or share it)</li>
+<li>Not be discriminated against for using these rights</li>
+</ul>
+<p>To make a request, call {tel_link("", PHONE)} or email <a href="mailto:{EMAIL}">{EMAIL}</a>. We will verify your request and respond within the time required by law. Under California's \"Shine the Light\" law, you may also ask whether we shared personal information with third parties for their direct marketing; we do not.</p>"""),
+        ("children", "Children's Privacy", "<p>The Site and our services are intended for adults. We do not knowingly collect personal information from children under 16. If you believe a child has sent us information, contact us and we will delete it.</p>"),
+        ("links", "Third-Party Links", "<p>The Site links to other websites, such as Google Maps. We are not responsible for their privacy practices, so please review their policies.</p>"),
+        ("changes", "Changes to This Policy", "<p>We may update this Privacy Policy from time to time. The \"Last updated\" date at the top shows when it last changed.</p>"),
+        ("contact", "Contact Us", f"<p>Questions about this policy or your information? Contact us:</p>{contact_block()}"),
+    ]
+    legal_page("privacy-policy", "Privacy Policy", f"Privacy Policy | {BRAND} | {CITY}, {STATE}",
+               f"How {BRAND} collects, uses and protects your information when you request mobile auto repair in {CITY}, {STATE}, including your California privacy rights.", s)
+
+
+def build_terms():
+    s = [
+        ("agreement", "Agreement to These Terms", f"<p>These Terms &amp; Conditions apply to your use of {SITE_URL.replace('https://', '')} (the \"Site\") and to mobile auto repair services provided by {BRAND} in {CITY}, {STATE} and nearby cities. By using the Site or booking service, you agree to these terms.</p>"),
+        ("services", "Our Services", "<p>We provide on-site mobile auto repair, maintenance and diagnostics at your home, workplace or roadside location. Some repairs cannot be done safely on-site; if that is the case, we will tell you and recommend next steps.</p>"),
+        ("quotes", "Quotes and Estimates", f"<p>Quotes given by phone, text or through the Site are estimates based on the information you provide. The final price may change after we inspect the vehicle. We will explain any change and get your approval before doing additional work. Under California law, you are entitled to a written estimate for auto repair work.</p>"),
+        ("customer", "Your Responsibilities", """<ul>
+<li>Give accurate information about your vehicle and the problem</li>
+<li>Make sure you own the vehicle or are authorized to approve repairs</li>
+<li>Provide a safe, legal place to work where we are allowed to perform repairs</li>
+<li>Remove valuables from the vehicle before service</li>
+</ul>"""),
+        ("payment", "Payment", "<p>Payment is due when the work is completed unless we agree otherwise in writing. We will give you an itemized invoice listing parts and labor.</p>"),
+        ("cancellations", "Scheduling and Cancellations", "<p>Please let us know as early as possible if you need to cancel or reschedule. Arrival times are estimates and can be affected by traffic, weather or earlier jobs.</p>"),
+        ("parts-warranty", "Parts and Workmanship", "<p>We use new parts that meet or exceed original-equipment standards unless you approve otherwise. Manufacturer parts warranties are passed on to you. Any workmanship warranty we offer will be stated on your invoice. Warranties do not cover damage from misuse, accidents, lack of maintenance, or repairs done by others.</p>"),
+        ("liability", "Limitation of Liability", f"<p>To the fullest extent allowed by law, {BRAND} is not liable for indirect, incidental or consequential damages, such as loss of use or lost income. Our total liability for any claim related to a repair is limited to the amount you paid for that repair. Nothing in these terms limits rights you have under California law that cannot be waived.</p>"),
+        ("site-use", "Use of the Site", "<p>Information on the Site is provided for general purposes and may change without notice. You agree not to misuse the Site, submit false information, or try to disrupt its operation. Site content, logos and text belong to us and may not be copied without permission.</p>"),
+        ("law", "Governing Law", f"<p>These terms are governed by the laws of the State of California. Any dispute will be handled in the courts of Los Angeles County, California.</p>"),
+        ("changes", "Changes to These Terms", "<p>We may update these terms from time to time. The \"Last updated\" date at the top shows when they last changed.</p>"),
+        ("contact", "Contact Us", f"<p>Questions about these terms? Contact us:</p>{contact_block()}"),
+    ]
+    legal_page("terms-and-conditions", "Terms & Conditions", f"Terms & Conditions | {BRAND} | {CITY}, {STATE}",
+               f"Terms and conditions for using the {BRAND} website and booking mobile auto repair service in {CITY}, {STATE}.", s)
+
+
+def build_cookies():
+    s = [
+        ("what", "What Are Cookies?", "<p>Cookies are small text files that websites store on your device. They help sites work properly, remember preferences, and sometimes track visitors.</p>"),
+        ("our-cookies", "Cookies We Use", f"<p>{BRAND} does <strong>not</strong> set its own advertising, analytics or tracking cookies. We do not sell or share cookie data.</p>"),
+        ("third-party", "Third-Party Cookies", """<p>Some features on the Site are provided by other companies, which may set their own cookies or collect technical data when they load:</p>
+<ul>
+<li><strong>Google Maps</strong> &ndash; the map in our footer may set cookies to show the map and remember your map settings.</li>
+<li><strong>Google Fonts</strong> &ndash; delivers the fonts used on the Site and may log your IP address.</li>
+<li><strong>Cloudflare</strong> &ndash; our hosting and security provider may set strictly necessary cookies to protect the Site from bots and attacks.</li>
+<li><strong>Web3Forms</strong> &ndash; processes quote requests when you submit a form.</li>
+</ul>
+<p>These companies control their own cookies. Please see their privacy policies for details.</p>"""),
+        ("manage", "How to Manage Cookies", "<p>You can block or delete cookies in your browser settings. Most browsers also let you block third-party cookies only. Blocking cookies may stop parts of the Site, such as the map, from working, but you can still call us or submit a quote request.</p>"),
+        ("changes", "Changes to This Policy", "<p>We may update this Cookie Policy if the tools we use change. The \"Last updated\" date at the top shows when it last changed.</p>"),
+        ("contact", "Contact Us", f"<p>Questions about cookies? Contact us:</p>{contact_block()}"),
+    ]
+    legal_page("cookie-policy", "Cookie Policy", f"Cookie Policy | {BRAND} | {CITY}, {STATE}",
+               f"Learn how cookies are used on the {BRAND} website and how to manage them in your browser.", s)
+
+
+def build_disclaimer():
+    s = [
+        ("general", "General Information", f"<p>The information on this Site, including repair tips, symptoms and service descriptions, is for general informational purposes only. Every vehicle is different, and only an in-person inspection can confirm what your car needs.</p>"),
+        ("no-diy", "Not Professional Advice for DIY Repairs", "<p>Content on this Site is not a substitute for a professional inspection. If you attempt repairs yourself based on information here, you do so at your own risk.</p>"),
+        ("pricing", "Prices and Availability", "<p>Any prices, time estimates or service areas mentioned on the Site are approximate and may change. Your quote is confirmed only after we discuss your vehicle with you.</p>"),
+        ("trademarks", "Trademarks", f"<p>Vehicle makes, models and brand names mentioned on this Site belong to their owners. {BRAND} is an independent repair service and is not affiliated with or endorsed by any vehicle manufacturer.</p>"),
+        ("photos", "Images", "<p>Some photos on this Site are stock images used for illustration and may not show our actual technicians, vehicles or work.</p>"),
+        ("contact", "Contact Us", f"<p>Questions? Contact us:</p>{contact_block()}"),
+    ]
+    legal_page("disclaimer", "Disclaimer", f"Disclaimer | {BRAND} | {CITY}, {STATE}",
+               f"Website disclaimer for {BRAND}, a mobile auto repair service in {CITY}, {STATE}.", s)
+
+
 def build_thanks():
     def body(r):
         return f"""
@@ -608,6 +736,10 @@ def main():
         build_city(c)
     build_about()
     build_contact()
+    build_privacy()
+    build_terms()
+    build_cookies()
+    build_disclaimer()
     build_thanks()
     build_404()
     build_meta_files()
