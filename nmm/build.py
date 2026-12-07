@@ -10,8 +10,8 @@ import json, os, shutil, sys, html
 from datetime import date
 from content import *
 
-STAGING_URL = "https://gopaderna.github.io/norwalk-mobile-mechanic-staging"
-PROD_URL = "https://www.norwalkmobilemechanic.com"   # placeholder domain
+STAGING_URL = "https://vegasrankandrent-alt.github.io/norwalk-mobile-mechanic-staging"
+PROD_URL = "https://www.norwalkmobilemechanic.com"
 
 PROD = "--prod" in sys.argv
 STAGING = not PROD
@@ -81,7 +81,7 @@ def footer(r):
     <div>
       <p class="footer-brand">{BRAND}</p>
       <p>Mobile auto repair serving {CITY}, {STATE} {ZIP} and surrounding Southeast LA County cities.</p>
-      <p><strong>Phone:</strong> {tel_link("", PHONE)}<br><strong>Hours:</strong> {HOURS}<br><strong>Service area:</strong> {CITY}, {STATE} {NORWALK_ZIPS}</p>
+      <p><strong>Phone:</strong> {tel_link("", PHONE)}<br><strong>Address:</strong> {STREET}, {CITY}, {STATE} {ZIP}<br><strong>Email:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a><br><strong>Hours:</strong> {HOURS}<br><strong>Service area:</strong> {CITY}, {STATE} {NORWALK_ZIPS}</p>
     </div>
     <div><p class="footer-h">Services</p><ul>{svc}</ul></div>
     <div><p class="footer-h">Service Areas</p><ul><li><a href="{r}">Mobile Mechanic Norwalk</a></li>{loc}</ul></div>
@@ -103,7 +103,7 @@ def business_schema():
         "telephone": PHONE,
         "image": px("hero", 1200),
         "priceRange": "$$",
-        "address": {"@type": "PostalAddress", "addressLocality": CITY, "addressRegion": STATE, "postalCode": ZIP, "addressCountry": "US"},
+        "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": CITY, "addressRegion": STATE, "postalCode": ZIP, "addressCountry": "US"},
         "geo": {"@type": "GeoCoordinates", "latitude": 33.9022, "longitude": -118.0817},
         "openingHours": HOURS_SCHEMA,
         "areaServed": [{"@type": "City", "name": f"{CITY}, {STATE}"}] + [{"@type": "City", "name": f'{c["name"]}, {STATE}'} for c in CITIES],
@@ -515,6 +515,7 @@ def build_contact():
     <h2>Call or text</h2>
     <p class="big-phone">{tel_link("", PHONE)}</p>
     <p><strong>Hours:</strong> {HOURS}</p>
+    <p><strong>Address:</strong> {STREET}, {CITY}, {STATE} {ZIP}<br><strong>Email:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a></p>
     <p><strong>Service area:</strong> Norwalk, CA {NORWALK_ZIPS} and nearby cities, including {", ".join(c["name"] for c in CITIES)}.</p>
     <p>Please have your vehicle's year, make and model ready, plus a short description of the problem.</p>
     {img("handoff", "rounded")}
