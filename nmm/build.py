@@ -214,7 +214,7 @@ def quote_form(r, service=None, city=None, compact=False, title="Get a Free Quot
     svc = opts([s["name"] for s in SERVICES] + ["Other / not sure"], service, "Choose a service")
     cty = opts(["Norwalk"] + [c["name"] for c in CITIES] + ["Other"], city, "Choose your city")
     msg = "" if compact else '<label>What\'s going on? <span class="opt">(optional)</span><textarea name="message" rows="3" placeholder="Noises, warning lights, when it started..."></textarea></label>'
-    return f"""<form class="quote-form{' compact' if compact else ''}" action="https://formsubmit.co/{FORM_EMAIL}" method="POST">
+    return f"""<form class="quote-form{' compact' if compact else ''}" action="https://api.web3forms.com/submit" method="POST">
   <p class="form-title">{title}</p>
   <p class="form-sub">Fast response. No obligation.</p>
   <div class="row2"><label>Name<input name="name" autocomplete="name" required></label>
@@ -223,11 +223,11 @@ def quote_form(r, service=None, city=None, compact=False, title="Get a Free Quot
   <div class="row2"><label>Service<select name="service" required>{svc}</select></label>
   <label>City<select name="city" required>{cty}</select></label></div>
   {msg}
-  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <input type="hidden" name="_subject" value="New quote request - {BRAND}">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_next" value="{SITE_URL}/thank-you/">
+  <input type="hidden" name="access_key" value="{FORM_KEY}">
+  <input type="hidden" name="subject" value="New quote request - {BRAND}">
+  <input type="hidden" name="from_name" value="{BRAND} Website">
+  <input type="hidden" name="redirect" value="{SITE_URL}/thank-you/">
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
   <button class="btn btn-call btn-lg btn-block" type="submit">Get My Free Quote</button>
   <p class="form-note">Prefer to talk? Call <a href="tel:{PHONE_TEL}">{PHONE}</a></p>
 </form>"""
