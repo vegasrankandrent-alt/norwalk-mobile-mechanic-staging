@@ -509,6 +509,7 @@ def build_about():
     <h2>Why we do things differently</h2>
     <p>Most people don't have a spare day to drop a car at the shop, find a ride and wait for a call. We started {BRAND} to take that hassle away. We bring the tools, parts and know-how to your driveway, office lot or wherever your car stopped running.</p>
     <p>We keep things simple. We listen to what's happening with your car, diagnose it properly and explain the problem in plain English. Then we give you a price before any work begins. No upselling and no surprises on the bill.</p>
+    <p>We stick to cars, so when a customer asks about work around the house, we're happy to point them to trusted <a href="https://www.hesperiahandyman.com/">local handyman services</a>.</p>
   </div>
   <div>{img("tools", "rounded")}</div>
 </div></section>
